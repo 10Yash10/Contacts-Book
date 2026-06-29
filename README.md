@@ -36,18 +36,14 @@ npm run dev    # http://localhost:5173
 
 ### 3. Use the app
 
-1. Open the frontend — contacts load from the API  
-2. **Register** or **Sign in** (required for add/edit/delete)  
-3. CRUD operations persist in PostgreSQL  
+1. Open the frontend — contacts load from the API
+2. **Register** or **Sign in** (required for add/edit/delete)
+3. CRUD operations persist in PostgreSQL
 
 ## Tech stack summary
 
-| Layer | Stack |
-|-------|-------|
+| Layer    | Stack                                                                                |
+| -------- | ------------------------------------------------------------------------------------ |
 | Frontend | React 18, TypeScript strict, MUI v6, Zustand, React Router v6, Framer Motion, Vitest |
-| Backend | Node 18+, Express, TypeScript strict, PostgreSQL, JWT, bcrypt, Jest + Supertest |
-| Deploy | Backend on **Render**, frontend on **Vercel** — see [DEPLOYMENT.md](./DEPLOYMENT.md) |
-
-## AI Usage (overview)
-
-Both subprojects include an **AI Usage** section in their READMEs describing what was AI-assisted vs manually reviewed. Key theme: AI accelerated scaffolding; architectural choices (Zustand, PostgreSQL/Render, hook extraction, test cases, error shape) were deliberate human decisions.
+| Backend  | Node 18+, Express, TypeScript strict, PostgreSQL, JWT, bcrypt, Jest + Supertest      |
+| Deploy   | Backend on **Render**, frontend on **Vercel** — see [DEPLOYMENT.md](./DEPLOYMENT.md) |

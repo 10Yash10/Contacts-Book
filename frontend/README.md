@@ -18,12 +18,12 @@ cp .env.example .env
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Type-check and production build |
-| `npm run preview` | Preview production build |
-| `npm test` | Run unit tests (Vitest) |
+| Command           | Description                     |
+| ----------------- | ------------------------------- |
+| `npm run dev`     | Start dev server                |
+| `npm run build`   | Type-check and production build |
+| `npm run preview` | Preview production build        |
+| `npm test`        | Run unit tests (Vitest)         |
 
 ## Features
 
@@ -87,14 +87,10 @@ Three test suites covering real behaviour:
 
 Run with `npm test`.
 
-## AI Usage
-
-I used AI (Cursor) to scaffold the Vite + MUI project structure and generate initial component boilerplate. I reviewed and adjusted:
+## Usage
 
 - **Zustand vs Context** — kept Zustand; AI initially suggested Context; I preferred Zustand for selective subscriptions and persist middleware.
 - **Filter hook extraction** — AI put filter logic inline in the list page; I moved it to `useContactFilters.ts` per the brief.
 - **Table/card responsive split** — verified breakpoint behaviour at 375px and 1280px; simplified table row animation after `motion.tr` caused invalid HTML nesting.
 - **Validation regex** — reviewed phone/email patterns for reasonable real-world input rather than accepting AI defaults blindly.
 - **Tests** — chose cases that would catch regressions (duplicate email on edit exemption, tag AND logic) rather than smoke tests.
-
-I can walk through any file and explain the decisions in an interview.

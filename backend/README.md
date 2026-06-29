@@ -24,47 +24,33 @@ Server runs at [http://localhost:4000](http://localhost:4000).
 
 Migrations run automatically on startup — no manual DB setup required.
 
-### Render deployment
-
-1. Create a **PostgreSQL** instance on Render.
-2. Create a **Web Service** pointing to this `backend` folder.
-3. Set environment variables:
-   - `DATABASE_URL` — from Render Postgres (Internal URL)
-   - `JWT_SECRET` — long random string
-   - `JWT_EXPIRES_IN` — e.g. `7d`
-   - `NODE_ENV` — `production`
-4. Build command: `npm install && npm run build`
-5. Start command: `npm start`
-
-Render Postgres requires SSL in production; the pool config enables it when `NODE_ENV=production`.
-
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Dev server with hot reload (tsx) |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Run compiled server |
-| `npm test` | Integration tests (Jest + Supertest) |
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `npm run dev`   | Dev server with hot reload (tsx)     |
+| `npm run build` | Compile TypeScript                   |
+| `npm start`     | Run compiled server                  |
+| `npm test`      | Integration tests (Jest + Supertest) |
 
 ## API endpoints
 
 ### Auth
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| POST | `/auth/register` | No | Register user, returns JWT |
-| POST | `/auth/login` | No | Login, returns JWT |
+| Method | Path             | Auth | Description                |
+| ------ | ---------------- | ---- | -------------------------- |
+| POST   | `/auth/register` | No   | Register user, returns JWT |
+| POST   | `/auth/login`    | No   | Login, returns JWT         |
 
 ### Contacts
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| GET | `/contacts` | No | List contacts (`?search=`, `?tag=`, `?sort=`, `?order=`) |
-| GET | `/contacts/:id` | No | Get single contact |
-| POST | `/contacts` | **JWT** | Create contact |
-| PUT | `/contacts/:id` | **JWT** | Update contact |
-| DELETE | `/contacts/:id` | **JWT** | Delete contact |
+| Method | Path            | Auth    | Description                                              |
+| ------ | --------------- | ------- | -------------------------------------------------------- |
+| GET    | `/contacts`     | No      | List contacts (`?search=`, `?tag=`, `?sort=`, `?order=`) |
+| GET    | `/contacts/:id` | No      | Get single contact                                       |
+| POST   | `/contacts`     | **JWT** | Create contact                                           |
+| PUT    | `/contacts/:id` | **JWT** | Update contact                                           |
+| DELETE | `/contacts/:id` | **JWT** | Delete contact                                           |
 
 ### Error format
 
@@ -123,9 +109,7 @@ npm test
 
 Tests truncate `users` and `contacts` between runs.
 
-## AI Usage
-
-AI helped generate the initial Express folder layout and Zod validation schemas. I reviewed and changed:
+## Usage
 
 - **PostgreSQL over SQLite** — per deployment plan (Render); added SSL config for production.
 - **Migration on startup** — kept simple `CREATE TABLE IF NOT EXISTS` in code rather than a separate migration runner; sufficient for this scope and reviewer-friendly.
@@ -133,5 +117,3 @@ AI helped generate the initial Express folder layout and Zod validation schemas.
 - **JWT scope** — trimmed payload to `userId` + `username` only; rejected AI suggestion to embed email/roles.
 - **Test DB isolation** — added `.env.test` and truncate-between-tests instead of sharing dev data.
 - **List endpoint filtering** — kept query params (`search`, `tag`, `sort`) as parameterized SQL to avoid injection.
-
-I understand each layer and can explain trade-offs in a code walkthrough.
